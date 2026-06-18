@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: #0b0d10;
+  background-image:
+    radial-gradient(900px 500px at 100% -10%, rgba(245, 179, 1, 0.06), transparent 60%),
+    radial-gradient(700px 500px at -10% 110%, rgba(77, 158, 255, 0.05), transparent 55%),
+    linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+  background-size: auto, auto, 44px 44px, 44px 44px;
+  background-attachment: fixed;
+  color: #e8eaed;
+  font-family: "Inter", system-ui, sans-serif;
+  line-height: 1.55;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: rgba(245, 179, 1, 0.28);
+  color: #fff;
+}
+
+@layer components {
+  .vault-panel {
+    @apply rounded-xl border border-vault-border bg-vault-surface/80 backdrop-blur-sm;
+  }
+  .vault-raised {
+    @apply rounded-xl border border-vault-border bg-vault-raised;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-all duration-150 select-none disabled:opacity-40 disabled:pointer-events-none;
+  }
+  .btn-gold {
+    @apply btn bg-gold text-black hover:bg-gold-hover hover:shadow-glow active:translate-y-px;
+  }
+  .btn-ghost {
+    @apply btn border border-vault-border bg-transparent text-vault-text hover:border-gold/60 hover:text-gold;
+  }
+  .btn-subtle {
+    @apply btn text-vault-muted hover:text-vault-text hover:bg-vault-raised;
+  }
+  .btn-danger {
+    @apply btn border border-coral/40 text-coral hover:bg-coral/10;
+  }
+  .input {
+    @apply w-full rounded-lg border border-vault-border bg-vault-base/60 px-3 py-2 text-sm text-vault-text outline-none transition placeholder:text-vault-faint focus:border-gold/60 focus:ring-2 focus:ring-gold/20;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-[10px] font-medium tracking-wide uppercase;
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #3a4150 transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: #2b313a;
+    border-radius: 999px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: #3a4150;
+  }
+}
+
+.text-balance {
+  text-wrap: balance;
+}
